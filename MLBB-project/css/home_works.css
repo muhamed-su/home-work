@@ -193,7 +193,7 @@
 
 /*--------CHARACTERS---------*/
 
-.characters {
+/* .characters {
     background: var(--black);
 }
 
@@ -226,4 +226,152 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+} */
+
+
+
+
+
+
+
+:root {
+    --orange: orange;
+    --black: black;
+}
+
+.section-slide {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(2px);
+    transition: background-image 0.7s ease;
+    z-index: 0;
+}
+
+.slider_block {
+    position: relative;
+    z-index: 1;
+    padding: 200px 0;
+    
+}
+
+.btn-slide {
+    width: 70px;
+    height: 70px;
+    background: var(--orange);
+    color: black;
+    font-size: 16px;
+    text-transform: uppercase;
+    border-radius: 50%;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.btn-slide:hover {
+    background: #b68733;
+    color: white;
+}
+
+#prev { left: 1px; }
+#next { right: 1px; }
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border: 3px solid var(--orange);
+    border-radius: 20px;
+    border: none;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: all 0.7s ease;
+}
+
+.slide h1{
+    color: white;
+    text-align: center;
+    color: rgb(161, 161, 161);
+    font-size: 45px;
+}
+
+.slide.active_slide {
+    left: 0;
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide.prev_slide {
+    left: -100%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.slide_card {
+    color: white;
+    margin: 0 auto;
+    width: 800px;
+    padding-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 150px  ;
+}
+
+.slide_card h1{
+    font-family: 'Courier New', Courier, monospace  ;
+    font-size: 50px;
+}
+
+.slide_card p {
+    font-size: 18px;
+    text-align: justify;
+    margin: 10px 0;
+    color: rgb(167, 167, 167);
+}
+
+
+.section-slide::before {
+    background-image: var(--bg-image);
+}
+
+.section-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5); /* затемнение */
+    z-index: 0;
+}
+
+.section-slide::before {
+    z-index: 0;
+}
+
+.section-slide::after {
+    z-index: 0;
+}
+
+.slider_block {
+    position: relative;
+    z-index: 1;
 }
